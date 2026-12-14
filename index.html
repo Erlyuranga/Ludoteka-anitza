@@ -60,7 +60,7 @@ html{scroll-padding-top:16px}
   <div class="ge">
     <label class="sl" for="geSide">Guraso elkartea</label>
     <input id="geSide" type="text" maxlength="80" autocomplete="off" placeholder="Idatzi elkartearen izena">
-    <button type="button" class="pgb" id="goProg">Gure programa <span id="geCnt">0/9 tailer</span></button>
+    <button type="button" class="pgb" id="goProg">Gure programa <span id="geCnt">0 tailer</span></button>
   </div>
   <label class="sl" for="mon">Hilabetea</label>
   <select id="mon"></select>
@@ -210,6 +210,15 @@ html{scroll-padding-top:16px}
 .ax label.off{opacity:.45;cursor:not-allowed}
 .ax input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--k)}
 .ax small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.c9{display:flex;flex-wrap:wrap;gap:6px;max-width:none}
+.c9 .cm{display:flex;gap:3px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 8px 4px 10px}
+.c9 .cm b{font-size:12px;margin-right:3px;color:var(--mut)}
+.c9 .cm i{flex:none;width:14px;height:8px;border-radius:4px;background:var(--line)}
+.c9 .cm i.on{background:#ef4e4e}
+.c9 .cm.full{border-color:#ef4e4e66}
+.catm h3 .mc{font:800 12.5px Nunito,sans-serif;background:var(--soft);border-radius:999px;padding:2px 9px;color:var(--mut);vertical-align:middle}
+.catm h3 .mc.full{background:#ef4e4e;color:#fff}
+.smh{font-size:15px;color:var(--mut);margin:22px 0 -4px;font-family:Nunito,sans-serif;font-weight:800}
 .sumw{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:14px}
 .sumw h3{display:flex;gap:10px;align-items:center;font-size:21px;margin-bottom:10px}
 .sumw h3 .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
@@ -229,12 +238,12 @@ html{scroll-padding-top:16px}
       <label for="geName" class="sr">Guraso elkartearen izena</label>
       <input id="geName" class="nmi" type="text" maxlength="80" autocomplete="off" placeholder="Idatzi guraso elkartearen izena">
       <div class="pgm"><span id="geSt">Gailu honetan gordeta</span><span aria-hidden="true">·</span><label for="geSel">Elkartea</label><select id="geSel"></select><button type="button" class="btn3" id="geNew">Elkarte berria</button></div>
-      <ol class="flow"><li>Elkartearen izena</li><li>9 tailer aukeratu</li><li>6 ekintza maila bakoitzeko</li><li>Gure programa</li></ol>
+      <ol class="flow"><li>Elkartearen izena</li><li>2 tailer hilabeteko</li><li>6 ekintza maila bakoitzeko</li><li>Gure programa</li></ol>
     </div>
   </header>
   <section class="band stp">
     <div class="wrap">
-      <h2><span class="n">2</span>Aukeratu 9 tailer</h2>
+      <h2><span class="n">2</span>Aukeratu bi tailer hilabete bakoitzeko</h2>
       <div class="c9" id="c9" aria-hidden="true"></div>
       <p class="mut" id="c9t"></p>
       <div id="cat"></div>
@@ -757,33 +766,36 @@ const flush=async()=>{if(!dbx)return;if(saving){pend=true;return}saving=true;
  saving=false;if(pend){pend=false;flush()}};
 const persist=()=>{GS.t=Date.now();try{localStorage.setItem('ge-state',JSON.stringify(GS))}catch(e){}
  if(!dbx){setSt('Gailu honetan gordeta');return}setSt('Gordetzen…');clearTimeout(saveT);saveT=setTimeout(()=>{saveT=null;flush()},700)};
-const MAXW=9,MAXA=6;
+const MAXM=2,MAXA=6;
+const wMon=id=>{const w=W.find(x=>x.id===id);return w?w.mi:99};
+const monCount=mi=>GS.tailerrak.filter(id=>wMon(id)===mi).length;
+const ordered=()=>GS.tailerrak.filter(id=>W.some(x=>x.id===id)).slice().sort((a,b)=>wMon(a)-wMon(b)||W.findIndex(x=>x.id===a)-W.findIndex(x=>x.id===b));
 const selA=(wid,li)=>((GS.aukerak[wid]||{})[li]||[]).slice().sort((a,b)=>a-b);
 const nameUI=()=>{const n=GS.izena.trim();for(const id of ['geName','geSide']){const el=document.getElementById(id);if(document.activeElement!==el&&el.value!==GS.izena)el.value=GS.izena}
  const c=document.getElementById('covGe');c.hidden=!n;c.textContent=n?'Guraso elkartea: '+n:'';
  document.getElementById('sumT').textContent=n?n+' · gure programa':'Gure programa';
- document.getElementById('geCnt').textContent=GS.tailerrak.length+'/9 tailer'};
+ document.getElementById('geCnt').textContent=GS.tailerrak.length+' tailer'};
 const drawGESel=()=>{const sel=document.getElementById('geSel');const list=allGE.slice();if(!list.some(x=>x.id===GS.id))list.push({id:GS.id,izena:GS.izena});
  list.sort((a,b)=>String(a.izena||'').localeCompare(String(b.izena||''),'eu'));
  sel.innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(String(x.izena||'').trim()||'(izenik gabe)')}</option>`).join('');sel.value=GS.id;
  sel.parentElement.querySelector('label[for=geSel]').hidden=sel.hidden=list.length<2};
-const drawCat=()=>{const n=GS.tailerrak.length;
- document.getElementById('c9').innerHTML=Array.from({length:MAXW},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('');
- document.getElementById('c9t').textContent=n<MAXW?`${n} tailer aukeratuta; ${MAXW-n} gehiago aukera ditzakezue.`:'9 tailerrak aukeratuta. Bat aldatzeko, lehenik kendu beste bat.';
- document.getElementById('cat').innerHTML=Y.map(([m],mi)=>`<div class="catm"><h3>${m}</h3><div class="tg">${W.filter(w=>w.mi===mi).map(w=>{const on=GS.tailerrak.includes(w.id);return `<button type="button" data-w="${w.id}" class="${READY[w.id]?'ok':''}" style="--k:${K[w.k][1]}" aria-pressed="${on}" ${!on&&n>=MAXW?'disabled':''}>${ico(w.k)}<span>${esc(w.t)}</span><small>${READY[w.id]?'Prest':'Laster'}</small></button>`}).join('')}</div></div>`).join('')};
+const drawCat=()=>{const n=GS.tailerrak.length;const full=Y.filter((_,mi)=>monCount(mi)>=MAXM).length;
+ document.getElementById('c9').innerHTML=Y.map(([m],mi)=>{const c=monCount(mi);return `<span class="cm${c>=MAXM?' full':''}" title="${m}: ${c}/2"><b>${m.slice(0,3)}</b><i class="${c>0?'on':''}"></i><i class="${c>1?'on':''}"></i></span>`}).join('');
+ document.getElementById('c9t').textContent=`${n} tailer aukeratuta guztira · ${full} hilabete osatuta (12tik). Hilabete bakoitzean gehienez bi tailer.`;
+ document.getElementById('cat').innerHTML=Y.map(([m],mi)=>{const c=monCount(mi);return `<div class="catm"><h3>${m} <span class="mc${c>=MAXM?' full':''}">${c}/2</span></h3><div class="tg">${W.filter(w=>w.mi===mi).map(w=>{const on=GS.tailerrak.includes(w.id);return `<button type="button" data-w="${w.id}" class="${READY[w.id]?'ok':''}" style="--k:${K[w.k][1]}" aria-pressed="${on}" ${!on&&c>=MAXM?'disabled':''}>${ico(w.k)}<span>${esc(w.t)}</span><small>${READY[w.id]?'Prest':'Laster'}</small></button>`}).join('')}</div></div>`}).join('')};
 const lvBlock=(wid,li)=>{const ws=D.WS[wid],l=L[li],sel=selA(wid,li),full=sel.length>=MAXA;
  const items=ws.A.map((a,i)=>[a,i]).filter(([a])=>a.lv===li);
  return `<div class="lvx" data-w="${wid}" data-l="${li}" style="--c:${l.c}"><h4><b>${l.k}</b>${esc(l.a)} <span class="${full?'full':''}">${sel.length}/6</span></h4><div class="ax">${items.map(([a,i])=>{const on=sel.includes(i);return `<label class="${on?'on':full?'off':''}"><input type="checkbox" data-i="${i}" ${on?'checked':''} ${!on&&full?'disabled':''}><span>${esc(a.n)}<small>${a.wk==='O'?'Osagarria':a.wk+'. astea · '+a.ss+'. saioa'}</small></span></label>`}).join('')}</div></div>`};
 const drawActs=()=>{const box=document.getElementById('acts');
  if(!GS.tailerrak.length){box.innerHTML='<p class="empty">Aukeratu lehenik tailerrak 2. urratsean.</p>';return}
  const open=new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.w));
- box.innerHTML=GS.tailerrak.map((wid,k)=>{const w=W.find(x=>x.id===wid);if(!w)return '';const ws=D.WS[wid];
+ box.innerHTML=ordered().map((wid,k)=>{const w=W.find(x=>x.id===wid);if(!w)return '';const ws=D.WS[wid];
   const tot=ws?L.reduce((s,_,li)=>s+selA(wid,li).length,0):0;
   return `<details class="wsx" data-w="${wid}" style="--k:${K[w.k][1]}" ${open.has(wid)||(!open.size&&k===0)?'open':''}><summary>${ico(w.k)}<span>${esc(w.t)}</span><em>${ws?tot+'/48 ekintza':'Prestatzen'}</em></summary><div class="wsb">${ws?`<div class="wtools"><button type="button" data-p="${wid}">Proposamena</button><button type="button" data-c="${wid}">Garbitu</button></div>`+L.map((_,li)=>lvBlock(wid,li)).join(''):'<p class="empty">Tailer honen ekintzak prestatzen ari dira. Prest daudenean, hemen aukeratu ahal izango dituzue maila bakoitzeko 6 ekintzak.</p>'}</div></details>`}).join('')};
 const drawSum=()=>{const box=document.getElementById('sum');
  if(!GS.tailerrak.length){box.innerHTML='<p class="empty">Programa hemen agertuko da tailerrak eta ekintzak aukeratu ahala.</p>';return}
- box.innerHTML=GS.tailerrak.map(wid=>{const w=W.find(x=>x.id===wid);if(!w)return '';const ws=D.WS[wid];
-  return `<div class="sumw" style="--k:${K[w.k][1]}"><h3>${ico(w.k)}<span>${esc(w.t)}</span><small>${esc(w.m)} · ${esc(K[w.k][0])}</small></h3>${ws?L.map((l,li)=>{const sel=selA(wid,li);return `<div class="srow" style="--c:${l.c}"><b>${l.k}</b><div class="lst">${sel.length?sel.map(i=>`<span>${esc(ws.A[i].n)}</span>`).join(''):'<em>Ekintzarik ez oraindik</em>'}${sel.length&&sel.length<MAXA?`<em>(${sel.length}/6)</em>`:''}</div></div>`}).join(''):'<p class="mut">Ekintzak prestatzen.</p>'}</div>`}).join('')};
+ box.innerHTML=ordered().map((wid,k,arr)=>{const w=W.find(x=>x.id===wid);if(!w)return '';const ws=D.WS[wid];const hd=k===0||wMon(arr[k-1])!==w.mi?`<h3 class="smh">${esc(w.m)}</h3>`:'';
+  return hd+`<div class="sumw" style="--k:${K[w.k][1]}"><h3>${ico(w.k)}<span>${esc(w.t)}</span><small>${esc(w.m)} · ${esc(K[w.k][0])}</small></h3>${ws?L.map((l,li)=>{const sel=selA(wid,li);return `<div class="srow" style="--c:${l.c}"><b>${l.k}</b><div class="lst">${sel.length?sel.map(i=>`<span>${esc(ws.A[i].n)}</span>`).join(''):'<em>Ekintzarik ez oraindik</em>'}${sel.length&&sel.length<MAXA?`<em>(${sel.length}/6)</em>`:''}</div></div>`}).join(''):'<p class="mut">Ekintzak prestatzen.</p>'}</div>`}).join('')};
 const drawProg=()=>{nameUI();drawGESel();drawCat();drawActs();drawSum()};
 const showProg=()=>{['home','p-x','p-zientzia'].forEach(id=>document.getElementById(id).hidden=true);document.getElementById('p-prog').hidden=false;
  drawSide('__');document.getElementById('goHome').removeAttribute('aria-current');document.getElementById('goProg').setAttribute('aria-current','page');drawProg();window.scrollTo(0,0)};
@@ -792,7 +804,7 @@ document.getElementById('geName').addEventListener('input',onName);
 document.getElementById('geSide').addEventListener('input',onName);
 document.getElementById('goProg').addEventListener('click',()=>{if(location.hash!=='#programa')location.hash='#programa';else showProg()});
 document.getElementById('cat').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b||b.disabled)return;const id=b.dataset.w;const i=GS.tailerrak.indexOf(id);
- if(i>=0){GS.tailerrak.splice(i,1);delete GS.aukerak[id]}else if(GS.tailerrak.length<MAXW)GS.tailerrak.push(id);
+ if(i>=0){GS.tailerrak.splice(i,1);delete GS.aukerak[id]}else if(monCount(wMon(id))<MAXM)GS.tailerrak.push(id);
  persist();nameUI();drawCat();drawActs();drawSum();const nb=document.querySelector(`#cat button[data-w="${id}"]`);if(nb)nb.focus()});
 const patchLv=(wid,li)=>{const box=document.querySelector(`.lvx[data-w="${wid}"][data-l="${li}"]`);if(!box)return;const sel=selA(wid,li),full=sel.length>=MAXA;
  const sp=box.querySelector('h4 span');sp.textContent=sel.length+'/6';sp.className=full?'full':'';
@@ -809,7 +821,7 @@ document.getElementById('geSel').addEventListener('change',e=>{const x=allGE.fin
  Object.assign(GS,{id:x.id,izena:String(x.izena||''),tailerrak:Array.isArray(x.tailerrak)?x.tailerrak.slice():[],aukerak:JSON.parse(JSON.stringify(x.aukerak||{})),t:+x.t||0});
  try{localStorage.setItem('ge-state',JSON.stringify(GS))}catch(err){}drawProg()});
 document.getElementById('geCopy').addEventListener('click',()=>{const n=GS.izena.trim()||'Guraso elkartea';
- const txt=n+' · Ludoteka anitza\n'+GS.tailerrak.map(wid=>{const w=W.find(x=>x.id===wid);const ws=D.WS[wid];return '\n'+w.t+' ('+w.m+')\n'+(ws?L.map((l,li)=>'  '+l.k+': '+(selA(wid,li).map(i=>ws.A[i].n).join(', ')||'—')).join('\n'):'  Ekintzak prestatzen')}).join('\n');
+ const txt=n+' · Ludoteka anitza\n'+ordered().map(wid=>{const w=W.find(x=>x.id===wid);const ws=D.WS[wid];return '\n'+w.m.toUpperCase()+' · '+w.t+'\n'+(ws?L.map((l,li)=>'  '+l.k+': '+(selA(wid,li).map(i=>ws.A[i].n).join(', ')||'—')).join('\n'):'  Ekintzak prestatzen')}).join('\n');
  navigator.clipboard.writeText(txt).then(()=>{document.getElementById('geCm').textContent='Programa kopiatuta'}).catch(()=>{document.getElementById('geCm').textContent='Ezin izan da kopiatu'})});
 nameUI();
 (async()=>{try{const c=window.claude;if(!c||typeof c.use!=='function')return;const db=await c.use('db');if(!db)return;dbx=db;
