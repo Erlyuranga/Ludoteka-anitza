@@ -129,7 +129,7 @@ html{scroll-padding-top:16px}
 <section class="band offer">
   <div class="wrap">
     <h2 id="offT"></h2>
-    <p class="sub">Hilabete bakoitzeko zortzi tailer. Tailer bakoitzak zortzi adin-maila ditu (HH4–LH6), astean bi saio eta ekintza osagarriak. Sakatu tailer bat irekitzeko.</p>
+    <p class="sub">Bi tailer hilabete bakoitzeko, etapa ezberdinei egokituak.</p>
     <div class="oc" id="oc"></div>
   </div>
 </section>
@@ -841,7 +841,7 @@ let MI=1;try{const v=localStorage.getItem('la-mon');if(v!==null&&+v>=0&&+v<12)MI
  '<g fill="#ef4e4e"><rect x="20" y="300" width="60" height="6" rx="3"/><rect x="400" y="30" width="40" height="6" rx="3"/></g>';}
 const drawSide=cur=>{wl.innerHTML=W.filter(w=>w.mi===MI).map(w=>`<button type="button" data-id="${w.id}" class="${READY[w.id]?'ok':''}" ${w.id===cur?'aria-current="page"':''}>${ico(w.k)}<span>${esc(w.t)}</span><em>${READY[w.id]?'Prest':'Laster'}</em></button>`).join('');
  document.getElementById('goHome').toggleAttribute('aria-current',!cur);if(!cur)document.getElementById('goHome').setAttribute('aria-current','page')};
-const drawHome=()=>{document.getElementById('offT').textContent=['Iraileko','Urriko','Azaroko','Abenduko','Urtarrileko','Otsaileko','Martxoko','Apirileko','Maiatzeko','Ekaineko','Uztaileko','Abuztuko'][MI]+' eskaintza';
+const drawHome=()=>{document.getElementById('offT').textContent='Gure tailer-eskaintza';
  oc.innerHTML=W.filter(w=>w.mi===MI).map((w,n)=>`<button type="button" data-id="${w.id}" style="--k:${K[w.k][1]};--n:${n}">${ico(w.k)}<span class="cat">${K[w.k][0]}</span><h3>${esc(w.t)}</h3><span class="rw"><span class="mt">HH4–LH6 · 8 maila</span><span class="st${READY[w.id]?' ok':''}">${READY[w.id]?'Prest':'Laster'}</span></span></button>`).join('')};
 const show=id=>{const w=id&&W.find(x=>x.id===id);
  if(w){MI=w.mi}
