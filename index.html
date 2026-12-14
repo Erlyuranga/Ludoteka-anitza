@@ -219,6 +219,15 @@ html{scroll-padding-top:16px}
 .catm h3 .mc{font:800 12.5px Nunito,sans-serif;background:var(--soft);border-radius:999px;padding:2px 9px;color:var(--mut);vertical-align:middle}
 .catm h3 .mc.full{background:#ef4e4e;color:#fff}
 .smh{font-size:15px;color:var(--mut);margin:22px 0 -4px;font-family:Nunito,sans-serif;font-weight:800}
+.code{font-weight:700}.code b{font-family:ui-monospace,Menlo,monospace;background:light-dark(#ffffffb0,#ffffff14);border-radius:8px;padding:2px 8px}
+.pgm2{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:12px;color:var(--mut);font-size:14.5px}
+#geMine{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#geMine button{min-height:36px;border-radius:999px;border:1.5px solid var(--line);background:light-dark(#ffffffb0,#ffffff12);color:var(--ink);font-weight:700;padding:0 12px;cursor:pointer}
+#geMine button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.join{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.join label{font-weight:700}
+.join input{min-height:40px;font-size:16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;width:12em}
+.mut2{color:var(--mut);font-size:14px;margin:14px 0 0;max-width:52em}
 .sumw{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:14px}
 .sumw h3{display:flex;gap:10px;align-items:center;font-size:21px;margin-bottom:10px}
 .sumw h3 .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}
@@ -237,7 +246,9 @@ html{scroll-padding-top:16px}
       <p class="kk"><i></i>Guraso elkartearen programa</p>
       <label for="geName" class="sr">Guraso elkartearen izena</label>
       <input id="geName" class="nmi" type="text" maxlength="80" autocomplete="off" placeholder="Idatzi guraso elkartearen izena">
-      <div class="pgm"><span id="geSt">Gailu honetan gordeta</span><span aria-hidden="true">·</span><label for="geSel">Elkartea</label><select id="geSel"></select><button type="button" class="btn3" id="geNew">Elkarte berria</button></div>
+      <div class="pgm"><span id="geSt">Gailu honetan gordeta</span><span aria-hidden="true">·</span><span class="code">Gunearen kodea: <b id="geCode"></b></span><button type="button" class="btn3" id="geCodeCp">Kodea kopiatu</button><button type="button" class="btn3" id="geNew">Elkarte berria</button></div>
+      <div class="pgm2"><span id="geMine"></span><form id="geJoin" class="join"><label for="geJoinIn">Beste elkarte baten gunera sartu</label><input id="geJoinIn" type="text" autocomplete="off" placeholder="ge-…" maxlength="40"><button type="submit" class="btn3">Sartu</button></form></div>
+      <p class="mut2">Elkarte bakoitzak bere gune autonomoa du: bere izena, bere tailerrak (hilabete bakoitzeko bi gehienez) eta bere ekintzak. Gune batera sartzeko, haren kodea behar da.</p>
       <ol class="flow"><li>Elkartearen izena</li><li>2 tailer hilabeteko</li><li>6 ekintza maila bakoitzeko</li><li>Gure programa</li></ol>
     </div>
   </header>
@@ -751,21 +762,42 @@ oc.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dat
 document.getElementById('goHome').addEventListener('click',()=>go(null));
 document.getElementById('goH2').addEventListener('click',()=>go(null));
 document.getElementById('goZ').addEventListener('click',()=>go('zientzia-tailerra'));
-const route=()=>{const h=location.hash.slice(1);if(h==='programa')showProg();else show(W.some(w=>w.id===h)?h:null)};
+const route=()=>{const h=location.hash.slice(1);if(h==='programa'){location.replace('#'+GS.id);return}if(IDRE.test(h)){openSpace(h);showProg()}else show(W.some(w=>w.id===h)?h:null)};
 window.addEventListener('hashchange',route);
-/* guraso elkartea */
+/* guraso elkartea: gune autonomoak */
 const GS={id:'',izena:'',tailerrak:[],aukerak:{},t:0};
-let dbx=null,saveT=null,saving=false,pend=false,allGE=[];
+let dbx=null,saveT=null,saving=false,pend=false,unsub=null;
+const IDRE=/^ge-[a-z0-9]{4,30}$/;
 const newId=()=>'ge-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-try{const v=JSON.parse(localStorage.getItem('ge-state')||'null');if(v&&typeof v.id==='string'&&/^[\w-]+$/.test(v.id))Object.assign(GS,{id:v.id,izena:String(v.izena||''),tailerrak:Array.isArray(v.tailerrak)?v.tailerrak:[],aukerak:v.aukerak&&typeof v.aukerak==='object'?v.aukerak:{},t:+v.t||0})}catch(e){}
-if(!GS.id)GS.id=newId();
+const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const clean=v=>({izena:String((v&&v.izena)||''),tailerrak:Array.isArray(v&&v.tailerrak)?v.tailerrak.filter(x=>typeof x==='string'):[],aukerak:v&&v.aukerak&&typeof v.aukerak==='object'?JSON.parse(JSON.stringify(v.aukerak)):{},t:+(v&&v.t)||0});
+const mine=()=>lsGet('ge-list',[]).filter(x=>x&&IDRE.test(x.id));
+const remember=()=>{const l=mine().filter(x=>x.id!==GS.id);l.unshift({id:GS.id,izena:GS.izena});lsSet('ge-list',l.slice(0,20));lsSet('ge-cur',GS.id)};
 const setSt=t=>{document.getElementById('geSt').textContent=t};
-const flush=async()=>{if(!dbx)return;if(saving){pend=true;return}saving=true;
- try{await dbx.doc('elkarteak/'+GS.id).set({izena:GS.izena,tailerrak:GS.tailerrak,aukerak:GS.aukerak,t:GS.t});setSt('Gordeta eta partekatuta')}
+const flush=async()=>{if(!dbx)return;if(saving){pend=true;return}saving=true;const id=GS.id;
+ try{await dbx.doc('elkarteak/'+id).set({izena:GS.izena,tailerrak:GS.tailerrak,aukerak:GS.aukerak,t:GS.t});if(id===GS.id)setSt('Gordeta')}
  catch(e){setSt(e&&e.code==='invalid_argument'?'Ezin da partekatu; gailu honetan gordeta':'Ezin izan da gorde; gailu honetan gordeta')}
  saving=false;if(pend){pend=false;flush()}};
-const persist=()=>{GS.t=Date.now();try{localStorage.setItem('ge-state',JSON.stringify(GS))}catch(e){}
+const persist=()=>{GS.t=Date.now();lsSet('ge-st-'+GS.id,GS);remember();
  if(!dbx){setSt('Gailu honetan gordeta');return}setSt('Gordetzen…');clearTimeout(saveT);saveT=setTimeout(()=>{saveT=null;flush()},700)};
+const listen=()=>{if(unsub){unsub();unsub=null}if(!dbx)return;const id=GS.id;
+ let timer=setTimeout(()=>{if(id===GS.id)setSt('Datuak ezin dira oraindik eskuratu')},10000);
+ unsub=dbx.doc('elkarteak/'+id).onSnapshot(snap=>{if(id!==GS.id)return;if(!snap.metadata.fromCache){clearTimeout(timer);if(!saving&&!saveT)setSt('Gordeta')}
+  if(snap.exists&&!snap.metadata.hasPendingWrites&&!saving&&!saveT){const v=clean(snap.data());if(v.t>GS.t){Object.assign(GS,v);lsSet('ge-st-'+GS.id,GS);remember();if(!document.getElementById('p-prog').hidden)drawProg();else nameUI()}}
+ },()=>{clearTimeout(timer);if(id===GS.id)setSt('Gailu honetan gordeta')})};
+const openSpace=id=>{if(!IDRE.test(id))return;if(GS.id!==id){clearTimeout(saveT);if(saveT){saveT=null;flush()}
+  Object.assign(GS,{id},clean(lsGet('ge-st-'+id,{})));remember();listen()}
+ document.getElementById('geCode').textContent=GS.id};
+{const cur=lsGet('ge-cur','');const old=lsGet('ge-state',null);
+ if(IDRE.test(cur))openSpace(cur);else if(old&&IDRE.test(old.id||'')){lsSet('ge-st-'+old.id,old);openSpace(old.id)}else openSpace(newId())}
+const drawMine=()=>{const l=mine();const box=document.getElementById('geMine');
+ box.innerHTML=l.length>1?'<span>Gailu honetako guneak:</span>'+l.map(x=>`<button type="button" data-g="${esc(x.id)}" aria-current="${x.id===GS.id}">${esc(String(x.izena||'').trim()||'(izenik gabe)')}</button>`).join(''):''};
+document.getElementById('geMine').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(b)location.hash='#'+b.dataset.g});
+document.getElementById('geNew').addEventListener('click',()=>{const id=newId();location.hash='#'+id;setTimeout(()=>document.getElementById('geName').focus(),60)});
+document.getElementById('geJoin').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('geJoinIn').value.trim().toLowerCase();
+ if(IDRE.test(v)){document.getElementById('geJoinIn').value='';location.hash='#'+v}else{setSt('Kodea ez da zuzena (ge-… formatua)')}});
+document.getElementById('geCodeCp').addEventListener('click',()=>{navigator.clipboard.writeText(GS.id).then(()=>setSt('Kodea kopiatuta')).catch(()=>setSt('Ezin izan da kopiatu'))});
 const MAXM=2,MAXA=6;
 const wMon=id=>{const w=W.find(x=>x.id===id);return w?w.mi:99};
 const monCount=mi=>GS.tailerrak.filter(id=>wMon(id)===mi).length;
@@ -775,10 +807,6 @@ const nameUI=()=>{const n=GS.izena.trim();for(const id of ['geName','geSide']){c
  const c=document.getElementById('covGe');c.hidden=!n;c.textContent=n?'Guraso elkartea: '+n:'';
  document.getElementById('sumT').textContent=n?n+' · gure programa':'Gure programa';
  document.getElementById('geCnt').textContent=GS.tailerrak.length+' tailer'};
-const drawGESel=()=>{const sel=document.getElementById('geSel');const list=allGE.slice();if(!list.some(x=>x.id===GS.id))list.push({id:GS.id,izena:GS.izena});
- list.sort((a,b)=>String(a.izena||'').localeCompare(String(b.izena||''),'eu'));
- sel.innerHTML=list.map(x=>`<option value="${esc(x.id)}">${esc(String(x.izena||'').trim()||'(izenik gabe)')}</option>`).join('');sel.value=GS.id;
- sel.parentElement.querySelector('label[for=geSel]').hidden=sel.hidden=list.length<2};
 const drawCat=()=>{const n=GS.tailerrak.length;const full=Y.filter((_,mi)=>monCount(mi)>=MAXM).length;
  document.getElementById('c9').innerHTML=Y.map(([m],mi)=>{const c=monCount(mi);return `<span class="cm${c>=MAXM?' full':''}" title="${m}: ${c}/2"><b>${m.slice(0,3)}</b><i class="${c>0?'on':''}"></i><i class="${c>1?'on':''}"></i></span>`}).join('');
  document.getElementById('c9t').textContent=`${n} tailer aukeratuta guztira · ${full} hilabete osatuta (12tik). Hilabete bakoitzean gehienez bi tailer.`;
@@ -796,13 +824,13 @@ const drawSum=()=>{const box=document.getElementById('sum');
  if(!GS.tailerrak.length){box.innerHTML='<p class="empty">Programa hemen agertuko da tailerrak eta ekintzak aukeratu ahala.</p>';return}
  box.innerHTML=ordered().map((wid,k,arr)=>{const w=W.find(x=>x.id===wid);if(!w)return '';const ws=D.WS[wid];const hd=k===0||wMon(arr[k-1])!==w.mi?`<h3 class="smh">${esc(w.m)}</h3>`:'';
   return hd+`<div class="sumw" style="--k:${K[w.k][1]}"><h3>${ico(w.k)}<span>${esc(w.t)}</span><small>${esc(w.m)} · ${esc(K[w.k][0])}</small></h3>${ws?L.map((l,li)=>{const sel=selA(wid,li);return `<div class="srow" style="--c:${l.c}"><b>${l.k}</b><div class="lst">${sel.length?sel.map(i=>`<span>${esc(ws.A[i].n)}</span>`).join(''):'<em>Ekintzarik ez oraindik</em>'}${sel.length&&sel.length<MAXA?`<em>(${sel.length}/6)</em>`:''}</div></div>`}).join(''):'<p class="mut">Ekintzak prestatzen.</p>'}</div>`}).join('')};
-const drawProg=()=>{nameUI();drawGESel();drawCat();drawActs();drawSum()};
+const drawProg=()=>{nameUI();drawMine();drawCat();drawActs();drawSum()};
 const showProg=()=>{['home','p-x','p-zientzia'].forEach(id=>document.getElementById(id).hidden=true);document.getElementById('p-prog').hidden=false;
  drawSide('__');document.getElementById('goHome').removeAttribute('aria-current');document.getElementById('goProg').setAttribute('aria-current','page');drawProg();window.scrollTo(0,0)};
-const onName=e=>{GS.izena=e.target.value;nameUI();drawGESel();persist()};
+const onName=e=>{GS.izena=e.target.value;nameUI();persist();drawMine()};
 document.getElementById('geName').addEventListener('input',onName);
 document.getElementById('geSide').addEventListener('input',onName);
-document.getElementById('goProg').addEventListener('click',()=>{if(location.hash!=='#programa')location.hash='#programa';else showProg()});
+document.getElementById('goProg').addEventListener('click',()=>{if(location.hash!=='#'+GS.id)location.hash='#'+GS.id;else showProg()});
 document.getElementById('cat').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b||b.disabled)return;const id=b.dataset.w;const i=GS.tailerrak.indexOf(id);
  if(i>=0){GS.tailerrak.splice(i,1);delete GS.aukerak[id]}else if(monCount(wMon(id))<MAXM)GS.tailerrak.push(id);
  persist();nameUI();drawCat();drawActs();drawSum();const nb=document.querySelector(`#cat button[data-w="${id}"]`);if(nb)nb.focus()});
@@ -816,24 +844,12 @@ document.getElementById('acts').addEventListener('change',e=>{const inp=e.target
 document.getElementById('acts').addEventListener('click',e=>{const p=e.target.closest('button[data-p]'),c=e.target.closest('button[data-c]');if(!p&&!c)return;const wid=(p||c).dataset.p||(p||c).dataset.c;const ws=D.WS[wid];
  const o={};L.forEach((_,li)=>{if(p){const it=ws.A.map((a,i)=>[a,i]).filter(([a])=>a.lv===li);const pick=it.filter(([a])=>a.ss===1).map(([,i])=>i).concat(it.filter(([a])=>a.ss===2&&a.wk<=2).map(([,i])=>i));o[li]=pick.slice(0,MAXA)}else o[li]=[]});
  GS.aukerak[wid]=o;persist();L.forEach((_,li)=>patchLv(wid,li));drawSum()});
-document.getElementById('geNew').addEventListener('click',()=>{Object.assign(GS,{id:newId(),izena:'',tailerrak:[],aukerak:{},t:0});try{localStorage.setItem('ge-state',JSON.stringify(GS))}catch(e){}drawProg();document.getElementById('geName').focus()});
-document.getElementById('geSel').addEventListener('change',e=>{const x=allGE.find(y=>y.id===e.target.value);if(!x)return;
- Object.assign(GS,{id:x.id,izena:String(x.izena||''),tailerrak:Array.isArray(x.tailerrak)?x.tailerrak.slice():[],aukerak:JSON.parse(JSON.stringify(x.aukerak||{})),t:+x.t||0});
- try{localStorage.setItem('ge-state',JSON.stringify(GS))}catch(err){}drawProg()});
 document.getElementById('geCopy').addEventListener('click',()=>{const n=GS.izena.trim()||'Guraso elkartea';
  const txt=n+' · Ludoteka anitza\n'+ordered().map(wid=>{const w=W.find(x=>x.id===wid);const ws=D.WS[wid];return '\n'+w.m.toUpperCase()+' · '+w.t+'\n'+(ws?L.map((l,li)=>'  '+l.k+': '+(selA(wid,li).map(i=>ws.A[i].n).join(', ')||'—')).join('\n'):'  Ekintzak prestatzen')}).join('\n');
  navigator.clipboard.writeText(txt).then(()=>{document.getElementById('geCm').textContent='Programa kopiatuta'}).catch(()=>{document.getElementById('geCm').textContent='Ezin izan da kopiatu'})});
+
 nameUI();
-(async()=>{try{const c=window.claude;if(!c||typeof c.use!=='function')return;const db=await c.use('db');if(!db)return;dbx=db;
- let timer=setTimeout(()=>setSt('Datuak ezin dira oraindik eskuratu; gailu honetan gordeta'),10000);
- db.collection('elkarteak').onSnapshot(snap=>{allGE=snap.docs.filter(d=>d.exists).map(d=>Object.assign({id:d.id},d.data()));
-  if(!snap.metadata.fromCache){clearTimeout(timer);if(!saving&&!saveT)setSt('Partekatuta')}
-  const mine=allGE.find(x=>x.id===GS.id);
-  if(mine&&!snap.metadata.hasPendingWrites&&!saving&&(+mine.t||0)>GS.t){Object.assign(GS,{izena:String(mine.izena||''),tailerrak:Array.isArray(mine.tailerrak)?mine.tailerrak.slice():[],aukerak:JSON.parse(JSON.stringify(mine.aukerak||{})),t:+mine.t||0});
-   if(!document.getElementById('p-prog').hidden)drawProg();else{nameUI()}}
-  else{drawGESel()}
- },err=>{clearTimeout(timer);setSt('Gailu honetan gordeta')});
-}catch(e){}})();
+(async()=>{try{const c=window.claude;if(!c||typeof c.use!=='function')return;const db=await c.use('db');if(!db)return;dbx=db;listen()}catch(e){}})();
 
 route();
 }
