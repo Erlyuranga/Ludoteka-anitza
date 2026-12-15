@@ -56,7 +56,7 @@ html{scroll-padding-top:16px}
 </style>
 <div class="app">
 <aside class="side" aria-label="Nabigazioa">
-  <div class="brand"><span class="mk2" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="pw"><path d="M50 50C49 32 56 13 77 9C84 29 73 47 50 50Z" fill="#f6b73c" transform="rotate(0 50 50)"/><path d="M50 50C49 32 56 13 77 9C84 29 73 47 50 50Z" fill="#f28c38" transform="rotate(90 50 50)"/><path d="M50 50C49 32 56 13 77 9C84 29 73 47 50 50Z" fill="#ef6c57" transform="rotate(180 50 50)"/><path d="M50 50C49 32 56 13 77 9C84 29 73 47 50 50Z" fill="#e65f86" transform="rotate(270 50 50)"/></g><circle cx="50" cy="50" r="6" fill="var(--bg)"/></svg></span><div><b id="brandN">Ludoteka anitza</b><small id="brandS">27 tailer · HH4–LH6</small></div></div>
+  <div class="brand"><span class="mk2" aria-hidden="true"><svg viewBox="0 0 100 100"><g class="pw"><path d="M50 50C49 32 56 13 77 9C84 29 73 47 50 50Z" fill="#f6b73c" transform="rotate(0 50 50)"/><path d="M50 50C49 32 56 13 77 9C84 29 73 47 50 50Z" fill="#f28c38" transform="rotate(90 50 50)"/><path d="M50 50C49 32 56 13 77 9C84 29 73 47 50 50Z" fill="#ef6c57" transform="rotate(180 50 50)"/><path d="M50 50C49 32 56 13 77 9C84 29 73 47 50 50Z" fill="#e65f86" transform="rotate(270 50 50)"/></g><circle cx="50" cy="50" r="6" fill="var(--bg)"/></svg></span><div><b id="brandN">Ludoteka anitza</b></div></div>
   <nav class="nav" aria-label="Atalak">
     <button type="button" class="nv" id="goHome"><span>Hasiera</span><small>Eskaintza</small></button>
     <button type="button" class="nv" id="goProg"><span>Gure programa</span><small id="geCnt">Sortu</small></button>
@@ -1255,7 +1255,7 @@ let CFG=Object.assign({},CFG0,lsGet('la-cfg',{}));let admReady=false,admPend=fal
 const clampI=(v,a,b,d)=>{v=parseInt(v,10);return isFinite(v)?Math.min(b,Math.max(a,v)):d};
 const applyCfg=()=>{MAXM=clampI(CFG.maxM,1,4,2);MAXA=clampI(CFG.maxA,1,14,6);
  document.getElementById('brandN').textContent=String(CFG.ludoteka||'').trim()||'Ludoteka anitza';
- document.getElementById('brandS').textContent='27 tailer · HH4–LH6'+(String(CFG.ikasturtea||'').trim()?' · '+String(CFG.ikasturtea).trim():'');
+
  const fc=document.getElementById('footC');const parts=[CFG.izena,CFG.erakundea,CFG.email,CFG.tel].map(x=>String(x||'').trim()).filter(Boolean);
  fc.hidden=!parts.length;fc.textContent=parts.length?'Harremanetarako: '+parts.join(' · '):'';
  nameUI();if(!document.getElementById('p-prog').hidden)drawProg();if(!document.getElementById('p-admin').hidden)drawAdmin()};
