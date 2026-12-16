@@ -1123,7 +1123,7 @@ const drawSide=cur=>{wl.innerHTML=areasOn().map(a=>`<p class="wlh" style="--k:${
 /* Hiru erlaitz nagusiak. "a" zerrendan erlaitz bakoitzean agertuko diren arloen id-ak doaz. */
 const ER=[
  {id:'ludoteka',n:'Ludoteka',d:'Jolasaren bidezko tailerrak urte osoan, HH4tik LH6ra, adin bakoitzari egokituta.',c:'#ff6a5c',g:'linear-gradient(135deg,#ffc23d 0%,#ff7a45 45%,#ff4f8b 100%)',p:'M3 11l9-7 9 7M5 9.5V20h14V9.5M9.5 20v-5.5h5V20',a:CAT.areas.map(x=>x.id)},
- {id:'udalekuak',n:'Udalekuak',d:'Oporretako egonaldiak: astebeteko plan tematikoak, 5 egun eta 6 orduko jardunaldia (9:00–15:00), adinaka egokituta.',c:'#14b3c4',g:'linear-gradient(135deg,#3ee6a8 0%,#17c3d6 50%,#3b7cf5 100%)',p:'M12 4L3 20h18zM12 4v16M8.5 20L12 14l3.5 6M18 3.5a1.5 1.5 0 1 0 0 .01',a:CAT.areas.map(x=>x.id).filter(id=>UDA.plans.some(p=>p.ar.includes(id)))}
+ {id:'udalekuak',n:'Udalekuak',d:'Gabonetan, Aste Santuan eta udan, astebeteko udalekuak eskaintzen ditugu: jolasa, sormena, natura eta lagunartea uztartzen dituzten plan tematikoak, adin bakoitzari egokituak.',c:'#14b3c4',g:'linear-gradient(135deg,#3ee6a8 0%,#17c3d6 50%,#3b7cf5 100%)',p:'M12 4L3 20h18zM12 4v16M8.5 20L12 14l3.5 6M18 3.5a1.5 1.5 0 1 0 0 .01',a:CAT.areas.map(x=>x.id).filter(id=>UDA.plans.some(p=>p.ar.includes(id)))}
 ];
 const EK=Object.fromEntries(ER.map(e=>[e.id,e]));
 const eico=(e,cls='ic')=>`<span class="${cls}" style="--k:${e.c};--g:${e.g||e.c}${cls==='ic'?';background:var(--g)':''}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${e.p}"/></svg></span>`;
