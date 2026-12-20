@@ -275,7 +275,9 @@ html{scroll-padding-top:16px}
   <section class="band stp">
     <div class="wrap">
       <h2><span class="n">4</span><span id="sumT">Gure programa</span></h2>
-      <div class="row2"><button type="button" class="btn" id="geCopy">Programa kopiatu</button><span id="geCm" class="mut" aria-live="polite"></span></div>
+      <p class="mut" id="sumN" hidden></p>
+      <div class="row2"><button type="button" class="btn" id="geCopy">Kopiatu programa (testua)</button><button type="button" class="btn2" id="gePdf">Inprimatu edo gorde PDF gisa</button><span id="geCm" class="mut" aria-live="polite"></span></div>
+      <p class="mut" id="geHint" style="font-size:14.5px;margin:8px 0 0">Kopiatzean, programa testu gisa gordetzen da arbelean: itsatsi posta elektronikoan, WhatsAppen edo dokumentu batean, ludotekari bidaltzeko. PDFa lortzeko, sakatu «Inprimatu edo gorde PDF gisa» eta aukeratu «Gorde PDF gisa» inprimatzeko leihoan.</p>
       <div id="sum"></div>
     </div>
   </section>
@@ -345,7 +347,7 @@ html{scroll-padding-top:16px}
         <div class="fld"><label for="cfIruz">Iruzkinak (lerro bakoitzean bat, gehienez 12)</label><textarea id="cfIruz" rows="12" maxlength="1500" placeholder="Iruzkinaren testua"></textarea><small>Familiek idatzitako eta argitaratzeko baimena emandako benetako iruzkinak bakarrik, sinadurarik gabe. Laburrak (110 karaktere gehienez). Hutsik utziz gero, azalean lehenetsitako iritziak agertzen dira.</small></div>
         <h3 style="margin-top:8px">Elkarteentzako arauak</h3>
         <div class="f2">
-          <div class="fld"><label for="cfM">Tailerrak hilabeteko</label><input id="cfM" type="number" min="1" max="4" step="1" inputmode="numeric"><small>Gehienez, 1–4</small></div>
+          <div class="fld"><label for="cfM">Tailerrak hilabeteko</label><input id="cfM" type="number" min="1" max="2" step="1" inputmode="numeric"><small>1 = tailer bat hilabete osorako; 2 = bi tailer hamabostaldika</small></div>
           <div class="fld"><label for="cfA">Ekintzak maila bakoitzeko</label><input id="cfA" type="number" min="1" max="14" step="1" inputmode="numeric"><small>Gehienez, 1–14</small></div>
         </div>
         <div class="row2"><button type="submit" class="btn">Profila gorde</button><span id="cfSt" class="mut" aria-live="polite"></span></div>
@@ -636,7 +638,7 @@ html{scroll-padding-top:16px}
 <section id="mapa" class="band map">
   <div class="wrap">
     <h2 id="mapT">Urriko mapa</h2>
-    <p class="intro mut">Lerro bakoitza adin-maila bat da: lau aste, astean bi saiorekin (bigarrenak lehenengoaren gaia sakontzen du), eta azken zutabean sei ekintza osagarri (saio gehigarrietarako edo ordezko gisa). Sakatu ekintza bat haren txartela irekitzeko.</p>
+    <p class="intro mut">Lerro bakoitza adin-maila bat da: lau aste, astean bi saiorekin (bigarrenak lehenengoaren gaia sakontzen du), eta azken zutabean sei ekintza osagarri: aparteko ekintzak, saio gehigarrietarako edo saio bat ordezteko (eguraldiagatik, taldearen interesagatik…). Sakatu ekintza bat haren txartela irekitzeko.</p>
     <div class="scroll"><div class="grid" id="grid"></div></div>
   </div>
 </section>
@@ -861,7 +863,7 @@ body{background:var(--bg)}
 .catm h3 .mc.on{background:var(--k);color:#fff}
 .ti{display:flex;flex-direction:column;gap:4px}
 .ti .hm{display:block;border:0!important;background:none!important;padding:0!important;min-height:0!important;box-shadow:none!important;margin:0!important;width:auto!important}
-.ti .hm select{font:700 13px Nunito,sans-serif;min-height:34px;border-radius:999px;border:1.5px solid var(--k);background:var(--bg);color:var(--ink);padding:0 10px;margin-left:10px;cursor:pointer}
+.ti .tsel{display:flex;flex-wrap:wrap;gap:6px}.ti .tsel select{margin-left:0!important}.ti .hm select{font:700 13px Nunito,sans-serif;min-height:34px;border-radius:999px;border:1.5px solid var(--k);background:var(--bg);color:var(--ink);padding:0 10px;margin-left:10px;cursor:pointer}
 /* === Itxura berria: sinpleagoa eta freskoagoa === */
 :root{--bg:light-dark(#ffffff,#17182b);--page:light-dark(#f5f6fb,#0f1020);--ink:light-dark(#1c1f3a,#eceefe);--mut:light-dark(#656b89,#a7abcc);--line:light-dark(#e7e8f3,#2b2d49);--soft:light-dark(#f0f1fa,#1f2139);--pri:#5b4cdb;--mint:#14b89c;--sun:#ffc857;--coral:#ff6b6b;--warm:var(--page);--sand:var(--bg);--tile:var(--soft)}
 body,.main{background:var(--page)}
@@ -1047,7 +1049,7 @@ body,.main,.offer{background:var(--page)}
 .arT{display:inline-flex;align-items:center;gap:14px}
 .arT .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--k);color:#fff}
 .arT .ic svg{width:28px;height:28px}
-#offT{margin-bottom:22px}
+#offT{margin-bottom:10px}.offP{margin:0 0 22px;color:var(--mut);font-size:16.5px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.offP b{color:var(--ink)}.offB{min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.offB:hover{background:var(--ink);color:var(--bg)}
 #home .cov[hidden],#home .kprom[hidden],.bkA[hidden]{display:none}
 @media(max-width:600px){.arg{grid-template-columns:1fr;gap:14px}.arb{min-height:0;padding:22px 20px 18px}.arb h3{font-size:19px}.arb .arw svg{width:120px;height:120px}}
 .erg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
@@ -1208,7 +1210,7 @@ const PC=['#0f4c5c','#2bb3a3','#ffc93c','#ff5a5f','#7c9cf5'];
 const phases=a=>a.f.split(' · ').map(s=>{const m=s.match(/(\d+)′\s*(.*)/);return{min:m?+m[1]:0,t:m?m[2]:s,x:s.trim().startsWith('+')}});
 
 /* map */
-const drawMap=()=>{document.getElementById('grid').innerHTML='<span></span>'+[1,2,3,4].map(w=>`<span class="gh">${w}. astea</span>`).join('')+'<span class="gh">Osagarriak</span>'+
+const drawMap=()=>{document.getElementById('grid').innerHTML='<span></span>'+[1,2,3,4].map(w=>`<span class="gh">${w}. astea</span>`).join('')+'<span class="gh" title="Aparteko ekintzak: saio gehigarrietarako edo saio bat ordezteko">Osagarriak</span>'+
  L.map((l,li)=>`<span class="gl" style="--c:${l.c}">${l.k}</span>`+[1,2,3,4].map(w=>`<div class="gw">${byLv(li).filter(([a])=>a.wk===w).map(([a,i])=>`<button type="button" class="gc" data-go="a${i}">${svg(a,'')}<span>${esc(a.n)}</span></button>`).join('')}</div>`).join('')+`<div class="gx">${byLv(li).filter(([a])=>a.wk==='O').map(([a,i])=>`<button type="button" class="gc2" data-go="a${i}">${svg(a,'')}<span>${esc(a.n)}</span></button>`).join('')}</div>`).join('')};
 
 /* cards & table */
@@ -1385,8 +1387,8 @@ const drawHome=()=>{const a=VA&&CAT.areas.find(x=>x.id===VA);const e=VE&&EK[VE];
  document.querySelector('#home .cov').hidden=!!(a||e);document.querySelector('#home .kprom').hidden=!!(a||e);const bk=document.getElementById('bkA');bk.hidden=!(a||e);
  bk.textContent=(a||pl)&&e?'← '+e.n:'← Hasiera';
  const t=document.getElementById('offT');
- if(!e&&!a){t.textContent='Aukeratu eskaintza';
-  oc.innerHTML='<div class="erg">'+ER.map((x,i)=>{const ar=x.a.filter(id=>K[id]);const nt=W.filter(w=>ar.includes(w.k)).length;return `<button type="button" class="erb" ${x.id==='elikadura'?'data-eli="elikadura"':`data-e="${x.id}"`} style="--k:${x.c};--g:${x.g||x.c};--n:${i}"><span class="arw" aria-hidden="true">${eico(x,'wm')}</span>${eico(x)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><span class="ft"><span class="mt">${x.id==='elikadura'?'7 maila · 28 saio · 14 jolas':x.id==='udalekuak'?UDA.plans.length+' plan · '+ar.length+' arlo':ar.length?ar.length+' arlo · '+nt+' tailer':'Arloak gehitzeko prest'}</span>${arrow}</span></button>`}).join('')+'</div>';return}
+ if(!e&&!a){t.textContent='Ezagutu gure eskaintza';
+  oc.innerHTML='<p class="offP"><span>Ikusi tailerrak eta ekintzak. Zuen programa osatzeko, sartu <b>Gure programa</b> atalean.</span><button type="button" class="offB" data-goprog="1">Gure programa →</button></p><div class="erg">'+ER.map((x,i)=>{const ar=x.a.filter(id=>K[id]);const nt=W.filter(w=>ar.includes(w.k)).length;return `<button type="button" class="erb" ${x.id==='elikadura'?'data-eli="elikadura"':`data-e="${x.id}"`} style="--k:${x.c};--g:${x.g||x.c};--n:${i}"><span class="arw" aria-hidden="true">${eico(x,'wm')}</span>${eico(x)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><span class="ft"><span class="mt">${x.id==='elikadura'?'7 maila · 28 saio · 14 jolas':x.id==='udalekuak'?UDA.plans.length+' plan · '+ar.length+' arlo':ar.length?ar.length+' arlo · '+nt+' tailer':'Arloak gehitzeko prest'}</span>${arrow}</span></button>`}).join('')+'</div>';return}
  if(pl){t.innerHTML=`<span class="arT" style="--k:${pl.c}"><span class="ic" style="--k:${pl.c}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${pl.p}"/></svg></span><span>${esc(pl.n)}</span></span>`;drawPlan(pl);return}
  if(!a){t.innerHTML=`<span class="arT" style="--k:${e.c}">${eico(e)}<span>${esc(e.n)}</span></span>`;if(e.id==='udalekuak'){drawUda(e);return}
   const ar=CAT.areas.filter(x=>e.a.includes(x.id));
@@ -1409,8 +1411,9 @@ const setAR=v=>{AR=K[v]?v:'';try{localStorage.setItem('la-ar',AR)}catch(e){}mon.
 mon.addEventListener('change',()=>{setAR(mon.value);if(document.getElementById('home').hidden)go(null)});
 document.getElementById('bkA').addEventListener('click',()=>{if((VA||VP)&&VE)goE(VE);else goE('')});
 wl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.id)});
-oc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.eli){location.hash='#'+b.dataset.eli;return}if(b.dataset.prt){window.print();return}if(b.dataset.ag){UAG=b.dataset.ag;try{localStorage.setItem('la-uag',UAG)}catch(e){}drawHome();return}if(b.dataset.u)goU(b.dataset.u);else if(b.dataset.e)goE(b.dataset.e);else if(b.dataset.a)goA(b.dataset.a);else if(b.dataset.id)go(b.dataset.id)});
+oc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.goprog){location.hash='#programa';return}if(b.dataset.eli){location.hash='#'+b.dataset.eli;return}if(b.dataset.prt){window.print();return}if(b.dataset.ag){UAG=b.dataset.ag;try{localStorage.setItem('la-uag',UAG)}catch(e){}drawHome();return}if(b.dataset.u)goU(b.dataset.u);else if(b.dataset.e)goE(b.dataset.e);else if(b.dataset.a)goA(b.dataset.a);else if(b.dataset.id)go(b.dataset.id)});
 document.getElementById('goHome').addEventListener('click',()=>go(null));
+document.getElementById('chips').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})});
 document.getElementById('goH2').addEventListener('click',()=>go(null));
 document.getElementById('goZ').addEventListener('click',()=>go('malabare-tailerra'));
 /* ===== Elikadura tailerra: esparru propioa ===== */
@@ -1564,7 +1567,8 @@ const PR={
  letter:()=>`<h1>Elikadura tailerra</h1><p class="pk">Familientzako gutuna</p><p>${esc(ELI.fam.gutuna)}</p><h2>Alergiak, intolerantziak eta elikadura-premiak</h2><p>Haurraren izena: ______________________ Taldea: __________</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><p>Sinadura: ____________________</p><h2>Etxerako aholkuak</h2><ul>${ELI.fam.aholkuak.map(([t,d])=>`<li><b>${esc(t)}:</b> ${esc(d)}</li>`).join('')}</ul>`,
  rub:()=>`<h1>Ebaluazio-errubrika</h1><p>${esc(ELI.ev.printz)}</p>`+rubT(),
  self:()=>`<h1>Nire autoebaluazioa</h1><p class="pk">Elikadura tailerra</p><table><tbody>${['Gauza berriak ikasi ditut.','Elikagaiak nire erritmoan esploratu ditut.','Taldean lan egin dut.','Besteen gustuak errespetatu ditut.','Galderak egin ditut.'].map(x=>`<tr><td>${x}</td><td style="width:40pt;text-align:center">🟢</td><td style="width:40pt;text-align:center">🟡</td><td style="width:40pt;text-align:center">🔴</td></tr>`).join('')}</tbody></table><h2>Zer ikasi dut?</h2><div class="ln"></div><div class="ln"></div><h2>Zer galdera ditut oraindik?</h2><div class="ln"></div><div class="ln"></div>`};
-const ePrint=(k,l)=>{const L=ELV.find(x=>x.k===l);const html=(L?PR[k](L):PR[k]());let p=document.getElementById('eliPrint');if(!p){p=document.createElement('div');p.id='eliPrint';document.body.appendChild(p)}p.innerHTML=html;document.body.classList.add('eliprint');const done=()=>{document.body.classList.remove('eliprint');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print();setTimeout(()=>{if(!window.matchMedia||!window.matchMedia('print').matches)document.body.classList.remove('eliprint')},1500)};
+const ePrint=(k,l)=>{const L=ELV.find(x=>x.k===l);printHTML(L?PR[k](L):PR[k]())};
+const printHTML=html=>{let p=document.getElementById('eliPrint');if(!p){p=document.createElement('div');p.id='eliPrint';document.body.appendChild(p)}p.innerHTML=html;document.body.classList.add('eliprint');const done=()=>{document.body.classList.remove('eliprint');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);window.print()};
 
 /* --- gertaerak --- */
 document.getElementById('eliTabs').addEventListener('click',e=>{const b=e.target.closest('[data-et]');if(b)eGo(b.dataset.et)});
@@ -1582,19 +1586,19 @@ document.getElementById('goEli').addEventListener('click',()=>eGo('hasiera'));
 const route=()=>{const h=location.hash.slice(1);if(RO&&!h.startsWith('ikusi-'))exitRO();document.getElementById('p-eli').hidden=true;document.getElementById('goEli').removeAttribute('aria-current');if(h==='erlaitza-elikadura'){location.replace('#elikadura');return}if(h==='elikadura'||h.startsWith('elikadura-')){showEli(h);return}if(h==='admin'){showAdmin()}else if(h==='programa'||IDRE.test(h)){showProg()}else if(h.startsWith('ikusi-')){openRO(h.slice(6))}else if(h.startsWith('arloa-')&&K[h.slice(6)]){show(null,h.slice(6))}else if(h.startsWith('erlaitza-')&&EK[h.slice(9)]){show(null,'',h.slice(9))}else if(h.startsWith('udalekua-')&&UDA.plans.some(p=>p.id===h.slice(9))){show(null,'','udalekuak',h.slice(9))}else show(W.some(w=>w.id===h)?h:null)};
 window.addEventListener('hashchange',route);
 /* guraso elkartea: gune pribatua (kontu bidez) */
-const GS={id:'',izena:'',tailerrak:[],aukerak:{},hil:{},mota:'ludoteka',uda:{},uadin:['t','e','h','n'],t:0};
+const GS={id:'',izena:'',tailerrak:[],aukerak:{},hil:{},iraup:{},mota:'ludoteka',uda:{},uadin:['t','e','h','n'],t:0};
 const LMON=[1,2,3,4,5,6,7,8,9],UMON=[3,4,6,7,9,10],UPER={3:'Gabonak',4:'Gabonak',6:'Aste Santua',7:'Aste Santua',9:'Uda',10:'Uda'};
 let dbx=null,saveT=null,saving=false,pend=false,unsub=null,loaded=false;
 let MODE='wait',UID='',RO=null,OWN=null,roPend=null;
 const IDRE=/^ge-[a-z0-9]{4,30}$/;
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-const clean=v=>({izena:String((v&&v.izena)||''),tailerrak:Array.isArray(v&&v.tailerrak)?v.tailerrak.filter(x=>typeof x==='string'):[],aukerak:v&&v.aukerak&&typeof v.aukerak==='object'?JSON.parse(JSON.stringify(v.aukerak)):{},hil:v&&v.hil&&typeof v.hil==='object'?Object.fromEntries(Object.entries(v.hil).filter(([,m])=>Number.isInteger(m)&&m>=0&&m<12)):{},mota:v&&v.mota==='udalekuak'?'udalekuak':'ludoteka',uda:v&&v.uda&&typeof v.uda==='object'?Object.fromEntries(Object.entries(v.uda).filter(([m,a])=>UMON.includes(+m)&&Array.isArray(a)).map(([m,a])=>[m,a.filter(x=>UDA.plans.some(p=>p.id===x))])):{},uadin:v&&Array.isArray(v.uadin)?v.uadin.filter(x=>UDA.ages.some(a=>a.id===x)):['t','e','h','n'],t:+(v&&v.t)||0});
+const clean=v=>({izena:String((v&&v.izena)||''),tailerrak:Array.isArray(v&&v.tailerrak)?v.tailerrak.filter(x=>typeof x==='string'):[],aukerak:v&&v.aukerak&&typeof v.aukerak==='object'?JSON.parse(JSON.stringify(v.aukerak)):{},hil:v&&v.hil&&typeof v.hil==='object'?Object.fromEntries(Object.entries(v.hil).filter(([,m])=>Number.isInteger(m)&&m>=0&&m<12)):{},iraup:v&&v.iraup&&typeof v.iraup==='object'?Object.fromEntries(Object.entries(v.iraup).filter(([,d])=>d===2||d===4)):{},mota:v&&v.mota==='udalekuak'?'udalekuak':'ludoteka',uda:v&&v.uda&&typeof v.uda==='object'?Object.fromEntries(Object.entries(v.uda).filter(([m,a])=>UMON.includes(+m)&&Array.isArray(a)).map(([m,a])=>[m,a.filter(x=>UDA.plans.some(p=>p.id===x))])):{},uadin:v&&Array.isArray(v.uadin)?v.uadin.filter(x=>UDA.ages.some(a=>a.id===x)):['t','e','h','n'],t:+(v&&v.t)||0});
 const setSt=t=>{document.getElementById('geSt').textContent=t};
 const refreshProg=()=>{if(!document.getElementById('p-prog').hidden)drawProg();else nameUI()};
 const flush=async()=>{if(!dbx||MODE!=='acc'||RO)return;if(saving){pend=true;return}saving=true;
  const src=RO&&OWN?OWN:GS;
- try{await dbx.doc('elkarteak/'+UID).set({izena:src.izena,tailerrak:src.tailerrak,aukerak:src.aukerak,hil:src.hil,t:src.t});setSt('Gordeta')}
+ try{await dbx.doc('elkarteak/'+UID).set({izena:src.izena,tailerrak:src.tailerrak,aukerak:src.aukerak,hil:src.hil,iraup:src.iraup||{},mota:src.mota,uda:src.uda||{},uadin:src.uadin||[],t:src.t});setSt('Gordeta')}
  catch(e){const m=String((e&&(e.code||e.message))||'');setSt(/perm|denied|forbid|auth/i.test(m)?'Ezin da gorde: eskatu administratzaileari idazteko baimena':'Ezin izan da gorde; saiatu berriro')}
  saving=false;if(pend){pend=false;flush()}};
 const persist=()=>{if(RO)return;GS.t=Date.now();
@@ -1617,19 +1621,25 @@ const wMon=(id,h=GS.hil)=>{if(h&&Number.isInteger(h[id])&&LMON.includes(h[id]))r
 const udN=x=>UMON.reduce((s,m)=>s+((x.uda||{})[m]||[]).length,0);
 const uad=()=>UDA.ages.map(a=>a.id).filter(id=>(GS.uadin||[]).includes(id));
 const monCount=mi=>GS.tailerrak.filter(id=>W.some(x=>x.id===id)&&wMon(id)===mi).length;
+const monIds=(mi,x=GS)=>x.tailerrak.filter(id=>W.some(w=>w.id===id)&&wMon(id,x.hil)===mi);
+const iraup=(id,x=GS)=>{const v=x.iraup&&x.iraup[id];if(MAXM===1)return 4;if(v===2||v===4)return v;return monIds(wMon(id,x.hil),x).length>=2?2:4};
+const monWeeks=(mi,x=GS)=>monIds(mi,x).reduce((s,id)=>s+iraup(id,x),0);
+const monFull=(mi,x=GS)=>monWeeks(mi,x)>=4||monIds(mi,x).length>=MAXM;
+const canFit=(mi,wk,id)=>{const ins=id&&GS.tailerrak.includes(id)&&wMon(id)===mi;const cur=ins?iraup(id):0;return monWeeks(mi)-cur+wk<=4&&monCount(mi)-(ins?1:0)<MAXM};
+const minW=()=>MAXM===1?4:2;
 const ordered=()=>GS.tailerrak.filter(id=>W.some(x=>x.id===id)).slice().sort((a,b)=>wMon(a)-wMon(b)||W.findIndex(x=>x.id===a)-W.findIndex(x=>x.id===b));
 const selA=(wid,li)=>((GS.aukerak[wid]||{})[li]||[]).slice().sort((a,b)=>a-b).slice(0,MAXA);
 const nameUI=()=>{const n=GS.izena.trim();const on=((RO&&OWN)?OWN:GS).izena.trim();{const el=document.getElementById('geName');if(document.activeElement!==el&&el.value!==GS.izena)el.value=GS.izena}
  const c=document.getElementById('covGe');c.hidden=!on;c.textContent=on?'Guraso elkartea: '+on:'';
- document.getElementById('sumT').textContent=n?n+' · gure programa':'Gure programa';
- document.getElementById('geCnt').textContent=on||'Sortu';const UM=GS.mota==='udalekuak';document.getElementById('st2').textContent=UM?'Aukeratu udaleku-planak hilabete bakoitzeko':`Aukeratu ${MAXM===1?'tailer bat':MAXM+' tailer'} hilabete bakoitzeko`;document.getElementById('st3').textContent=UM?'Aukeratu adin-taldeak':`Aukeratu ${MAXA} ekintza maila bakoitzeko`;
- document.getElementById('st3t').textContent=UM?'Plan bakoitzak adin-talde bakoitzerako egitaraua du: 5 egun, 9:00–15:00. Aukeratu zein taldek parte hartuko duten.':'Tailer bakoitzean maila bakoitzak 14 ekintza ditu. «Proposamena» botoiak lehen saioetatik hasita hautatzen ditu.';
+ document.getElementById('sumT').textContent='Gure programa';{const sn=document.getElementById('sumN');sn.hidden=!n;sn.textContent=n?'Guraso elkartea: '+n:''}
+ document.getElementById('geCnt').textContent=on||'Sortu';const UM=GS.mota==='udalekuak';document.getElementById('st2').textContent=UM?'Aukeratu udaleku-planak hilabete bakoitzeko':`Aukeratu ${MAXM===1?'tailer bat':'gehienez '+Math.min(MAXM,2)+' tailer'} hilabete bakoitzeko`;document.getElementById('st3').textContent=UM?'Aukeratu adin-taldeak':`Aukeratu ${MAXA} ekintza maila bakoitzeko`;
+ document.getElementById('st3t').textContent=UM?'Plan bakoitzak adin-talde bakoitzerako egitaraua du: 5 egun, 9:00–15:00. Aukeratu zein taldek parte hartuko duten.':'Tailer bakoitzean maila bakoitzak 14 ekintza ditu: 8 saio (4 aste × 2) eta 6 osagarri. Osagarriak aparteko ekintzak dira, saio gehigarrietarako edo saio bat ordezteko. «Proposamena» botoiak tailerraren iraupenaren arabera hautatzen ditu: 4 asteko tailerrean, lehen saioetatik hasita; 2 astekoan, 1. eta 2. asteak eta amaierako saioa.';
  document.querySelectorAll('#geMode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mo===GS.mota))};
-const drawCat=()=>{if(GS.mota==='udalekuak')return drawUCat();const n=GS.tailerrak.filter(id=>W.some(x=>x.id===id)).length;const full=LMON.filter(mi=>monCount(mi)>=MAXM).length;const allFull=full>=LMON.length;
- document.getElementById('c9').innerHTML=LMON.map(mi=>{const m=MONTHS[mi];const c=monCount(mi);return `<span class="cm${c>=MAXM?' full':''}" title="${m}: ${c}/${MAXM}"><b>${m.slice(0,3)}</b>${Array.from({length:MAXM},(_,j)=>`<i class="${c>j?'on':''}"></i>`).join('')}</span>`}).join('');
- document.getElementById('c9t').textContent=`${n} tailer aukeratuta guztira · ${full} hilabete osatuta (${LMON.length}tik). Hilabete bakoitzean gehienez ${MAXM}; aldatu hilabetea tailerraren azpiko zerrendan.`;
+const drawCat=()=>{if(GS.mota==='udalekuak')return drawUCat();const n=GS.tailerrak.filter(id=>W.some(x=>x.id===id)).length;const full=LMON.filter(mi=>monFull(mi)).length;const allFull=full>=LMON.length;
+ document.getElementById('c9').innerHTML=LMON.map(mi=>{const m=MONTHS[mi];const wk=monWeeks(mi);return `<span class="cm${monFull(mi)?' full':''}" title="${m}: ${wk}/4 aste"><b>${m.slice(0,3)}</b>${[0,1,2,3].map(j=>`<i class="${wk>j?'on':''}" style="width:9px"></i>`).join('')}</span>`}).join('');
+ document.getElementById('c9t').textContent=`${n} tailer aukeratuta guztira · ${full} hilabete osatuta (${LMON.length}tik). `+(MAXM===1?'Hilabete bakoitzean tailer bat (4 aste). Tailer baten hilabetea aldatzeko aukera dago tailerraren azpiko zerrendan.':'Hilabete bakoitzak 4 aste ditu: tailer bat hilabete osorako (4 aste) edo bi tailer hamabostaldika (2 + 2 aste). Tailer baten hilabetea edo iraupena aldatzeko aukera dago tailerraren azpiko zerrendan.');
  document.getElementById('cat').innerHTML=CAT.areas.map(a=>{const ws=W.filter(w=>w.k===a.id);const k=ws.filter(w=>GS.tailerrak.includes(w.id)).length;return `<div class="catm" style="--k:${a.c}"><h3>${ico(a.id,'ic ah')}${esc(a.n)} <span class="mc${k?' on':''}">${k}/${ws.length}</span></h3><div class="tg">${ws.map(w=>{const on=GS.tailerrak.includes(w.id);const mi=wMon(w.id);
-  return `<div class="ti${on?' on':''}"><button type="button" data-w="${w.id}" class="${READY[w.id]?'ok':''}" style="--k:${a.c}" aria-pressed="${on}" ${!on&&allFull?'disabled':''}>${icw(w)}<span>${esc(w.t)}</span><small>${READY[w.id]?'Prest':''}</small></button>${on?`<label class="hm"><span class="sr">${esc(w.t)}: hilabetea</span><select data-m="${w.id}">${LMON.map(j=>[MONTHS[j],j]).map(([m,j])=>`<option value="${j}" ${j===mi?'selected':''} ${j!==mi&&monCount(j)>=MAXM?'disabled':''}>${m}${j!==mi&&monCount(j)>=MAXM?' (beteta)':''}</option>`).join('')}</select></label>`:''}</div>`}).join('')}</div></div>`}).join('')};
+  return `<div class="ti${on?' on':''}"><button type="button" data-w="${w.id}" class="${READY[w.id]?'ok':''}" style="--k:${a.c}" aria-pressed="${on}" ${!on&&allFull?'disabled':''}>${icw(w)}<span>${esc(w.t)}</span><small>${READY[w.id]?'Prest':''}</small></button>${on?`<span class="tsel"><label class="hm"><span class="sr">${esc(w.t)}: hilabetea</span><select data-m="${w.id}">${LMON.map(j=>[MONTHS[j],j]).map(([m,j])=>`<option value="${j}" ${j===mi?'selected':''} ${j!==mi&&!canFit(j,minW(),w.id)?'disabled':''}>${m}${j!==mi&&!canFit(j,minW(),w.id)?' (beteta)':''}</option>`).join('')}</select></label>${MAXM>1?`<label class="hm"><span class="sr">${esc(w.t)}: iraupena</span><select data-d="${w.id}"><option value="4" ${iraup(w.id)===4?'selected':''} ${iraup(w.id)!==4&&!canFit(mi,4,w.id)?'disabled':''}>4 aste · hilabete osoa</option><option value="2" ${iraup(w.id)===2?'selected':''}>2 aste · hamabostaldia</option></select></label>`:''}</span>`:''}</div>`}).join('')}</div></div>`}).join('')};
 const pIco=p=>`<span class="ic" style="--k:${p.c}" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${p.p}"/></svg></span>`;
 const drawUCat=()=>{const tot=udN(GS);const done=UMON.filter(m=>(GS.uda[m]||[]).length).length;
  document.getElementById('c9').innerHTML=UMON.map(mi=>{const c=(GS.uda[mi]||[]).length;return `<span class="cm${c?' full':''}" title="${MONTHS[mi]}: ${c} aste"><b>${MONTHS[mi].slice(0,3)}</b>${Array.from({length:Math.max(1,c)},(_,j)=>`<i class="${c>j?'on':''}"></i>`).join('')}</span>`}).join('');
@@ -1647,11 +1657,11 @@ const drawActs=()=>{const box=document.getElementById('acts');if(GS.mota==='udal
  const open=new Set([...box.querySelectorAll('details[open]')].map(d=>d.dataset.w));
  box.innerHTML=ordered().map((wid,k)=>{const w=W.find(x=>x.id===wid);if(!w)return '';const ws=D.WS[wid];
   const tot=ws?L.reduce((s,_,li)=>s+selA(wid,li).length,0):0;
-  return `<details class="wsx" data-w="${wid}" style="--k:${K[w.k][1]}" ${open.has(wid)||(!open.size&&k===0)?'open':''}><summary>${icw(w)}<span>${esc(w.t)}</span><em>${ws?tot+'/'+(8*MAXA)+' ekintza':'Prestatzen'}</em></summary><div class="wsb">${ws?`<div class="wtools"><button type="button" data-p="${wid}">Proposamena</button><button type="button" data-c="${wid}">Garbitu</button></div>`+L.map((_,li)=>lvBlock(wid,li)).join(''):'<p class="empty">Tailer honen ekintzak prestatzen ari dira. Prest daudenean, hemen aukeratu ahal izango dituzue maila bakoitzeko 6 ekintzak.</p>'}</div></details>`}).join('')};
+  return `<details class="wsx" data-w="${wid}" style="--k:${K[w.k][1]}" ${open.has(wid)||(!open.size&&k===0)?'open':''}><summary>${icw(w)}<span>${esc(w.t)}</span><em>${iraup(wid)} aste · ${ws?tot+'/'+(8*MAXA)+' ekintza':'Prestatzen'}</em></summary><div class="wsb">${ws?`<div class="wtools"><button type="button" data-p="${wid}">Proposamena</button><button type="button" data-c="${wid}">Garbitu</button></div>`+L.map((_,li)=>lvBlock(wid,li)).join(''):'<p class="empty">Tailer honen ekintzak prestatzen ari dira. Prest daudenean, hemen aukeratu ahal izango dituzue maila bakoitzeko 6 ekintzak.</p>'}</div></details>`}).join('')};
 const drawSum=()=>{const box=document.getElementById('sum');const hasL=GS.tailerrak.some(id=>W.some(x=>x.id===id)),hasU=udN(GS)>0;
  if(!hasL&&!hasU){box.innerHTML='<p class="empty">Programa hemen agertuko da tailerrak edo udalekuak aukeratu ahala.</p>';return}
  box.innerHTML=(hasL&&hasU?'<h2 class="sbh">Ludoteka</h2>':'')+ordered().map((wid,k,arr)=>{const w=W.find(x=>x.id===wid);if(!w)return '';const ws=D.WS[wid];const wm=wMon(wid);const hd=k===0||wMon(arr[k-1])!==wm?`<h3 class="smh">${esc(MONTHS[wm])}</h3>`:'';
-  return hd+`<div class="sumw" style="--k:${K[w.k][1]}"><h3>${icw(w)}<span>${esc(w.t)}</span><small>${esc(MONTHS[wm])} · ${esc(K[w.k][0])}</small></h3>${ws?L.map((l,li)=>{const sel=selA(wid,li);return `<div class="srow" style="--c:${l.c}"><b>${l.k}</b><div class="lst">${sel.length?sel.map(i=>`<span>${esc(ws.A[i].n)}</span>`).join(''):'<em>Ekintzarik ez oraindik</em>'}${sel.length&&sel.length<MAXA?`<em>(${sel.length}/${MAXA})</em>`:''}</div></div>`}).join(''):'<p class="mut">Ekintzak prestatzen.</p>'}</div>`}).join('')+(hasU?(hasL?'<h2 class="sbh">Udalekuak</h2>':'')+udaSum():'')};
+  return hd+`<div class="sumw" style="--k:${K[w.k][1]}"><h3>${icw(w)}<span>${esc(w.t)}</span><small>${esc(MONTHS[wm])} · ${iraup(wid)} aste · ${esc(K[w.k][0])}</small></h3>${ws?L.map((l,li)=>{const sel=selA(wid,li);return `<div class="srow" style="--c:${l.c}"><b>${l.k}</b><div class="lst">${sel.length?sel.map(i=>`<span>${esc(ws.A[i].n)}</span>`).join(''):'<em>Ekintzarik ez oraindik</em>'}${sel.length&&sel.length<MAXA?`<em>(${sel.length}/${MAXA})</em>`:''}</div></div>`}).join(''):'<p class="mut">Ekintzak prestatzen.</p>'}</div>`}).join('')+(hasU?(hasL?'<h2 class="sbh">Udalekuak</h2>':'')+udaSum():'')};
 const drawProg=()=>{const ok=!!RO||MODE==='local'||(MODE==='acc'&&loaded);
  document.querySelectorAll('#p-prog > section.stp').forEach(x=>x.hidden=!ok);document.getElementById('geGateB').hidden=ok;
  if(!ok)document.getElementById('geGate').innerHTML=(MODE==='wait'||MODE==='acc')?'<div class="spin" aria-hidden="true"></div><h3>Zure gune pribatua prestatzen…</h3><p>Une bat, zure kontua egiaztatzen ari gara.</p>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg><h3>Sartu zure kontuarekin</h3><p>Guraso elkarte bakoitzaren gunea pribatua da: arduradunak bere kontuarekin sartu behar du. Ez baduzu sarbiderik, eskatu ludotekako administratzaileari.</p>';
@@ -1667,21 +1677,28 @@ document.getElementById('geName').addEventListener('input',onName);
 document.getElementById('geMode').addEventListener('click',e=>{const b=e.target.closest('button[data-mo]');if(!b||GS.mota===b.dataset.mo)return;GS.mota=b.dataset.mo;persist();nameUI();drawCat();drawActs()});
 document.getElementById('goProg').addEventListener('click',()=>{if(location.hash!=='#programa')location.hash='#programa';else showProg()});
 document.getElementById('cat').addEventListener('click',e=>{if(RO)return;const u=e.target.closest('button[data-up]');if(u){const mi=u.dataset.um,pid=u.dataset.up;const cur=(GS.uda[mi]||[]).slice();const k=cur.indexOf(pid);if(k>=0)cur.splice(k,1);else cur.push(pid);GS.uda=Object.assign({},GS.uda,{[mi]:cur});persist();drawCat();drawActs();drawSum();const nb=document.querySelector(`#cat button[data-um="${mi}"][data-up="${pid}"]`);if(nb)nb.focus();return}const b=e.target.closest('button[data-w]');if(!b||b.disabled)return;const id=b.dataset.w;const i=GS.tailerrak.indexOf(id);
- if(i>=0){GS.tailerrak.splice(i,1);delete GS.aukerak[id];delete GS.hil[id]}else{const rec=(W.find(x=>x.id===id)||{}).mi;const free=[...(LMON.includes(rec)?[rec]:[]),...LMON].find(j=>monCount(j)<MAXM);if(free===undefined)return;GS.tailerrak.push(id);GS.hil[id]=free}
+ if(i>=0){GS.tailerrak.splice(i,1);delete GS.aukerak[id];delete GS.hil[id];if(GS.iraup)delete GS.iraup[id]}else{const rec=(W.find(x=>x.id===id)||{}).mi;const free=[...(LMON.includes(rec)?[rec]:[]),...LMON].find(j=>canFit(j,minW()));if(free===undefined)return;const d=canFit(free,4)?4:2;GS.tailerrak.push(id);GS.hil[id]=free;GS.iraup=GS.iraup||{};GS.iraup[id]=d}
  persist();nameUI();drawCat();drawActs();drawSum();const nb=document.querySelector(`#cat button[data-w="${id}"]`);if(nb)nb.focus()});
 const patchLv=(wid,li)=>{const box=document.querySelector(`.lvx[data-w="${wid}"][data-l="${li}"]`);if(!box)return;const sel=selA(wid,li),full=sel.length>=MAXA;
  const sp=box.querySelector('h4 span');sp.textContent=sel.length+'/'+MAXA;sp.className=full?'full':'';
  box.querySelectorAll('input[data-i]').forEach(inp=>{const on=sel.includes(+inp.dataset.i);inp.checked=on;inp.disabled=!on&&full;inp.parentElement.className=on?'on':full?'off':''});
  const d=box.closest('details');const ws=D.WS[wid];d.querySelector('summary em').textContent=L.reduce((s,_,k)=>s+selA(wid,k).length,0)+'/'+(8*MAXA)+' ekintza'};
-document.getElementById('cat').addEventListener('change',e=>{if(RO)return;const sel=e.target.closest('select[data-m]');if(!sel)return;const id=sel.dataset.m,v=+sel.value;if(monCount(v)>=MAXM&&wMon(id)!==v){drawCat();return}GS.hil[id]=v;persist();drawCat();drawActs();drawSum();const ns=document.querySelector(`#cat select[data-m="${id}"]`);if(ns)ns.focus()});
+document.getElementById('cat').addEventListener('change',e=>{if(RO)return;const sd=e.target.closest('select[data-d]');if(sd){const id=sd.dataset.d,v=+sd.value;if(v===4&&!canFit(wMon(id),4,id)){drawCat();return}GS.iraup=GS.iraup||{};GS.iraup[id]=v;persist();drawCat();drawActs();drawSum();const ns=document.querySelector(`#cat select[data-d="${id}"]`);if(ns)ns.focus();return}const sel=e.target.closest('select[data-m]');if(!sel)return;const id=sel.dataset.m,v=+sel.value;if(wMon(id)!==v){if(!canFit(v,iraup(id),id)){if(canFit(v,2,id)&&MAXM>1){GS.iraup=GS.iraup||{};GS.iraup[id]=2}else{drawCat();return}}}GS.hil[id]=v;persist();drawCat();drawActs();drawSum();const ns=document.querySelector(`#cat select[data-m="${id}"]`);if(ns)ns.focus()});
 document.getElementById('acts').addEventListener('change',e=>{if(RO)return;const inp=e.target.closest('input[data-i]');if(!inp)return;const box=inp.closest('.lvx');const wid=box.dataset.w,li=box.dataset.l,i=+inp.dataset.i;
  const cur=selA(wid,li).slice();const k=cur.indexOf(i);if(inp.checked&&k<0&&cur.length<MAXA)cur.push(i);if(!inp.checked&&k>=0)cur.splice(k,1);
  GS.aukerak[wid]=Object.assign({},GS.aukerak[wid]||{},{[li]:cur});persist();patchLv(wid,li);drawSum()});
 document.getElementById('acts').addEventListener('click',e=>{if(RO)return;const g=e.target.closest('button[data-uag]');if(g){const id=g.dataset.uag;const cur=uad();GS.uadin=cur.includes(id)?cur.filter(x=>x!==id):[...cur,id];persist();drawActs();drawSum();const nb=document.querySelector(`#acts button[data-uag="${id}"]`);if(nb)nb.focus();return}const p=e.target.closest('button[data-p]'),c=e.target.closest('button[data-c]');if(!p&&!c)return;const wid=(p||c).dataset.p||(p||c).dataset.c;const ws=D.WS[wid];
- const o={};L.forEach((_,li)=>{if(p){const it=ws.A.map((a,i)=>[a,i]).filter(([a])=>a.lv===li);const pick=it.filter(([a])=>a.ss===1).map(([,i])=>i).concat(it.filter(([a])=>a.ss===2&&a.wk<=2).map(([,i])=>i));o[li]=pick.slice(0,MAXA)}else o[li]=[]});
+ const o={};L.forEach((_,li)=>{if(p){const it=ws.A.map((a,i)=>[a,i]).filter(([a])=>a.lv===li);const pick=iraup(wid)===2?it.filter(([a])=>a.wk===1||(a.wk===2&&a.ss===1)||(a.wk===4&&a.ss===2)).map(([,i])=>i):it.filter(([a])=>a.ss===1).map(([,i])=>i).concat(it.filter(([a])=>a.ss===2&&a.wk<=2).map(([,i])=>i));o[li]=pick.slice(0,MAXA)}else o[li]=[]});
  GS.aukerak[wid]=o;persist();L.forEach((_,li)=>patchLv(wid,li));drawSum()});
+document.getElementById('gePdf').addEventListener('click',()=>{const n=GS.izena.trim();
+ let html=`<h1>Gure programa</h1><p class="pk">${n?'Guraso elkartea: '+esc(n)+' · ':''}Ludoteka anitza</p>`;let pm=-1;
+ ordered().forEach(wid=>{const w=W.find(x=>x.id===wid);const ws=D.WS[wid];const m=wMon(wid);if(m!==pm){html+=`<h2>${esc(MONTHS[m])}</h2>`;pm=m}
+  html+=`<div class="pa"><h3>${esc(w.t)} · ${iraup(wid)} aste</h3>`+(ws?`<table><tbody>${L.map((l,li)=>`<tr><td style="width:44pt"><b>${l.k}</b></td><td>${selA(wid,li).map(i=>esc(ws.A[i].n)).join(', ')||'—'}</td></tr>`).join('')}</tbody></table>`:'<p>Ekintzak prestatzen</p>')+'</div>'});
+ const um=UMON.filter(mi=>(GS.uda[mi]||[]).length);if(um.length){html+='<h2>Udalekuak</h2>';um.forEach(mi=>(GS.uda[mi]||[]).forEach(pid=>{const p=UDA.plans.find(x=>x.id===pid);if(!p)return;html+=`<div class="pa"><h3>${esc(MONTHS[mi])} · ${esc(p.n)} (5 egun, 9:00–15:00)</h3><table><tbody>${UDA.ages.filter(g=>uad().includes(g.id)).map(g=>`<tr><td style="width:70pt"><b>${esc(g.n)}</b></td><td>${p.ages[g.id].d.flat().map(x=>esc(x.n)).join(', ')}</td></tr>`).join('')}</tbody></table></div>`}))}
+ if(!ordered().length&&!um.length)html+='<p>Oraindik ez dago tailerrik aukeratuta.</p>';
+ printHTML(html)});
 document.getElementById('geCopy').addEventListener('click',()=>{const n=GS.izena.trim()||'Guraso elkartea';
- const txt=n+' · Ludoteka anitza\n'+ordered().map(wid=>{const w=W.find(x=>x.id===wid);const ws=D.WS[wid];return '\n'+MONTHS[wMon(wid)].toUpperCase()+' · '+w.t+'\n'+(ws?L.map((l,li)=>'  '+l.k+': '+(selA(wid,li).map(i=>ws.A[i].n).join(', ')||'—')).join('\n'):'  Ekintzak prestatzen')}).join('\n');
+ const txt=n+' · Ludoteka anitza\n'+ordered().map(wid=>{const w=W.find(x=>x.id===wid);const ws=D.WS[wid];return '\n'+MONTHS[wMon(wid)].toUpperCase()+' · '+w.t+' ('+iraup(wid)+' aste)\n'+(ws?L.map((l,li)=>'  '+l.k+': '+(selA(wid,li).map(i=>ws.A[i].n).join(', ')||'—')).join('\n'):'  Ekintzak prestatzen')}).join('\n');
  const utx=UMON.filter(mi=>(GS.uda[mi]||[]).length).map(mi=>(GS.uda[mi]||[]).map(pid=>{const p=UDA.plans.find(x=>x.id===pid);return p?'\n'+MONTHS[mi].toUpperCase()+' · UDALEKUAK · '+p.n+' (5 egun, 9:00–15:00)\n'+UDA.ages.filter(g=>uad().includes(g.id)).map(g=>'  '+g.n+': '+p.ages[g.id].d.flat().map(x=>x.n).join(', ')).join('\n'):''}).join('\n')).join('\n');
  navigator.clipboard.writeText(txt+(utx?'\n'+utx:'')).then(()=>{document.getElementById('geCm').textContent='Programa kopiatuta'}).catch(()=>{document.getElementById('geCm').textContent='Ezin izan da kopiatu'})});
 
@@ -1700,7 +1717,7 @@ const drawQuotes=()=>{const g=document.getElementById('covQ'),st=document.getEle
   const top=Array.from({length:9},(_,k)=>`${k*w/8},${k%2?2.2:0}`).join(' '),bot=Array.from({length:9},(_,k)=>`${(8-k)*w/8},${h-(k%2?2.4:0)}`).join(' ');
   return `<g transform="translate(${x} ${y}) rotate(${rt} ${w/2} ${h/2})"><polygon points="${top} ${bot}" fill="#fbf7ee" stroke="#1c1f3a" stroke-opacity=".08" filter="url(#cvq)"/>`+
    lines.map((l,k)=>`<text x="10" y="${19+k*12}" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="9.6" fill="#2d2a26">${esc(l)}</text>`).join('')+`</g>`}).join('')};
-const applyCfg=()=>{drawQuotes();MAXM=clampI(CFG.maxM,1,4,2);MAXA=clampI(CFG.maxA,1,14,6);
+const applyCfg=()=>{drawQuotes();MAXM=clampI(CFG.maxM,1,2,2);MAXA=clampI(CFG.maxA,1,14,6);
  document.getElementById('brandN').textContent=String(CFG.ludoteka||'').trim()||'Ludoteka anitza';
 
  const fc=document.getElementById('footC');const parts=[CFG.izena,CFG.erakundea,CFG.email,CFG.tel].map(x=>String(x||'').trim()).filter(Boolean);
@@ -1708,7 +1725,7 @@ const applyCfg=()=>{drawQuotes();MAXM=clampI(CFG.maxM,1,4,2);MAXA=clampI(CFG.max
  nameUI();if(!document.getElementById('p-prog').hidden)drawProg();if(!document.getElementById('p-admin').hidden)drawAdmin()};
 const fillForm=()=>{const f={cfIzena:'izena',cfErak:'erakundea',cfEmail:'email',cfTel:'tel',cfLud:'ludoteka',cfIkas:'ikasturtea',cfM:'maxM',cfA:'maxA',cfIruz:'iruzkinak'};
  for(const[id,k] of Object.entries(f)){const el=document.getElementById(id);if(document.activeElement!==el)el.value=CFG[k]??''}};
-const monthsDone=x=>LMON.filter(mi=>x.tailerrak.filter(id=>W.some(w=>w.id===id)&&wMon(id,x.hil)===mi).length>=MAXM).length;
+const monthsDone=x=>LMON.filter(mi=>monFull(mi,x)).length;
 const actsOf=x=>{let got=0,need=0;x.tailerrak.forEach(wid=>{const ws=D.WS[wid];if(!ws)return;need+=8*MAXA;for(let li=0;li<8;li++)got+=Math.min(MAXA,((x.aukerak[wid]||{})[li]||[]).length)});return[got,need]};
 const fmtD=t=>{if(!t)return '—';const d=new Date(t),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};
 const localAll=()=>{const x=clean(lsGet('ge-local',{}));return(x.izena||x.tailerrak.length||udN(x))?[Object.assign({id:'local'},x)]:[]};
@@ -1729,7 +1746,7 @@ document.getElementById('goAdmin').addEventListener('click',()=>{if(location.has
 document.getElementById('admRows').addEventListener('click',e=>{const o=e.target.closest('button[data-open]');if(o)location.hash='#ikusi-'+o.dataset.open});
 document.getElementById('admForm').addEventListener('submit',async e=>{e.preventDefault();const st=document.getElementById('cfSt');
  const v=id=>document.getElementById(id).value.trim();
- const next={izena:v('cfIzena'),erakundea:v('cfErak'),email:v('cfEmail'),tel:v('cfTel'),ludoteka:v('cfLud')||'Ludoteka anitza',ikasturtea:v('cfIkas'),maxM:clampI(v('cfM'),1,4,2),maxA:clampI(v('cfA'),1,14,6),iruzkinak:document.getElementById('cfIruz').value.slice(0,1500)};
+ const next={izena:v('cfIzena'),erakundea:v('cfErak'),email:v('cfEmail'),tel:v('cfTel'),ludoteka:v('cfLud')||'Ludoteka anitza',ikasturtea:v('cfIkas'),maxM:clampI(v('cfM'),1,2,2),maxA:clampI(v('cfA'),1,14,6),iruzkinak:document.getElementById('cfIruz').value.slice(0,1500)};
  CFG=next;lsSet('la-cfg',CFG);applyCfg();
  if(adminSrc==='db'){st.textContent='Gordetzen…';try{await dbx.doc('config/ezarpenak').set(CFG);st.textContent='Gordeta'}catch(err){st.textContent='Ezin izan da gorde'}}else st.textContent='Gailu honetan gordeta'});
 applyCfg();
